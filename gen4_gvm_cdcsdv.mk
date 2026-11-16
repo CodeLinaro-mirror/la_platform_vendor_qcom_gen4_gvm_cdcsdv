@@ -21,6 +21,13 @@ PRODUCT_MODEL := gen4_gvm_cdcsdv for arm64
 
 CUSTOM_PATCHES_MODE := apply
 
+KMGK_USE_QTI_SERVICE := true
+ENABLE_KEYMINT := true
+
+PRODUCT_PACKAGES += \
+    android.hardware.security.keymint-service-qti \
+    android.hardware.security.keymint-service-qti.rc
+
 # Kernel modules install path
 KERNEL_MODULES_INSTALL := dlkm
 KERNEL_MODULES_OUT := out/target/product/$(TARGET_BOARD_PLATFORM)$(TARGET_BOARD_SUFFIX)$(TARGET_BOARD_DERIVATIVE_SUFFIX)/$(KERNEL_MODULES_INSTALL)/lib/modules
@@ -63,5 +70,3 @@ PRODUCT_COPY_FILES += \
     vendor/qcom/proprietary/commonsys/cne/automs_vlan/whitelist_rbvm.csv:$(TARGET_COPY_OUT_VENDOR)/bin/whitelist_rbvm.csv \
     device/qcom/gen4_gvm_cdcsdv/vlan_cdcsdv.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vlan_cdcsdv.rc
 
-PRODUCT_PACKAGES += \
-    android.sdv.hardware.security.keymint-service.nonsecure
